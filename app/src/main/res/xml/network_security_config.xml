@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Configuración para desarrollo - permite todos los certificados -->
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <!-- Certificados del sistema -->
+            <certificates src="system" />
+            <!-- Certificados de usuario (útil para debugging) -->
+            <certificates src="user" />
+        </trust-anchors>
+    </base-config>
+    
+    <!-- Dominio específico con configuración permisiva -->
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">gpt-backend.miguel-arara5.workers.dev</domain>
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="user" />
+        </trust-anchors>
+    </domain-config>
+</network-security-config>
